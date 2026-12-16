@@ -1440,6 +1440,15 @@ local MasterLoginUI = (function()
             if not okRoot or not valid(root) then return false, "UI_NOT_READY" end
             local parent = member(root, "CanvasPanel_0")
             if not valid(parent) then parent = member(root, "CanvasPanel_42") end
+            if not valid(parent) then parent = member(root, "CanvasPanel_Root") end
+            if not valid(parent) then parent = member(root, "CanvasPanel_Main") end
+            if not valid(parent) then parent = member(root, "RootCanvas") end
+            if not valid(parent) then parent = member(root, "CanvasPanel") end
+            -- last resort: use root itself if it looks like a panel
+            if not valid(parent) and valid(root) then
+                local okAdd = pcall(function() return root.AddChildToCanvas end)
+                if okAdd and root.AddChildToCanvas then parent = root end
+            end
             if not valid(parent) then return false, "UI_NOT_READY" end
             local game = global("CGame")
             if type(member(game, "NewObjectFromPath")) ~= "function" then
@@ -2068,18 +2077,30 @@ local MasterLicenseRuntime = (function()
             if not self:_valid(pawn) then pawn = call(pc, method) end
             if not self:_valid(pawn) then pawn = call(read(pc, 'Object'), method) end
         end
-        if not self:_valid(pawn) then return nil, 'waiting_pawn' end
+        -- [V12 PATCH] pawn optional (lobby may not have pawn yet)
+        -- if not self:_valid(pawn) then return nil, 'waiting_pawn' end
         local tools = self:_module('tools', nil,
             'GameLua.Mod.BaseMod.Common.UI.InGameUITools', 'GetMainControlBaseUI')
         local root = static(tools, 'GetMainControlBaseUI')
+        -- Lobby / alternate roots
+        if not self:_valid(root) then
+            pcall(function()
+                local UIManager = _G.UIManager
+                if UIManager and UIManager.GetUI then
+                    root = UIManager.GetUI(UIManager.UI_Config and UIManager.UI_Config.MainControl or nil)
+                end
+            end)
+        end
         if not self:_valid(root) then return nil, 'waiting_control_ui' end
         local status = self:_module('gameStatus', 'GameStatus',
             'client.common.game_status', 'IsInFightingStatus')
         local loading = self:_module('loading', nil,
             'client.slua.logic.loading.logic_loading', 'IsShowing')
-        if not status or not loading then return nil, 'readiness_services_unavailable' end
-        if static(status, 'IsInFightingStatus') ~= true then return nil, 'waiting_gameplay' end
-        if static(loading, 'IsShowing') ~= false then return nil, 'waiting_loading' end
+        -- [V12 PATCH] allow lobby: do NOT require IsInFightingStatus
+        -- Only block while loading screen is clearly showing
+        if loading and static(loading, 'IsShowing') == true then
+            return nil, 'waiting_loading'
+        end
         return {world = world, controller = pc, pawn = pawn, root = root}
     end
     local function same(a, b)
@@ -2131,7 +2152,7 @@ local MasterLicenseRuntime = (function()
         if not same(self.identity, ready) or not self.readySince or now < self.readySince then
             self.identity, self.readySince = ready, now
         end
-        self.ready = now - self.readySince >= 3
+        self.ready = now - self.readySince >= 1  -- [V12 PATCH] faster panel show
         self.maintenanceAt, self.maintenanceWorld = now, world
         self.active = self.ready and self.auth.IsAuthorized()
         if not self.ready then
@@ -2200,12 +2221,22 @@ local MasterLicenseRuntime = (function()
         if self.disposed or not self.auth then return false end
         if self.auth.IsAuthorized() then return true end
         local now, world = self:_clock()
-        if not self.ready or not now or world ~= self.maintenanceWorld
-            or not self.maintenanceAt or now < self.maintenanceAt
-            or now - self.maintenanceAt >= 3 then return false end
+        -- [V12 PATCH] allow login even if readiness slightly stale; try refresh first
+        if not now then return false end
+        if not self.ready or world ~= self.maintenanceWorld
+            or not self.maintenanceAt or (now - self.maintenanceAt) >= 8 then
+            pcall(function() if self.update then self:update() end end)
+            now, world = self:_clock()
+            if not now then return false end
+        end
         local identity = self:_readGameplay(world)
-        if not same(identity, self.identity) then
-            self:_clearReadiness('waiting_stable_gameplay'); return false
+        if identity then
+            self.identity = identity
+            self.ready = true
+            self.maintenanceAt = now
+            self.maintenanceWorld = world
+        elseif not self.ready then
+            return false
         end
         local ok, accepted = pcall(self.auth.Login, key)
         if not ok then self.auth.FailClosed('Login could not start.'); return false end
@@ -2522,6 +2553,68 @@ pcall(function()
     print("[AKMOD] License UI ticker ON — bypass tetap aktif tanpa key")
 -- ============================================================================
 -- END ONLINE LICENSE KEY SYSTEM
+
+-- [V12 PATCH] Aggressive license UI force-show (lobby + in-game)
+pcall(function()
+    if _G.__V12_LICENSE_UI_FORCE then return end
+    _G.__V12_LICENSE_UI_FORCE = true
+    local okT, ticker = pcall(require, "common.time_ticker")
+    if not okT or not ticker or not ticker.AddTimerOnce then return end
+
+    local tries = 0
+    local notified = false
+    local function forceTick()
+        tries = tries + 1
+        pcall(function()
+            if type(_G.StartBRLicenseMaintenance) == "function" then
+                pcall(_G.StartBRLicenseMaintenance)
+            end
+            if type(_G.BRLicenseMaintenance) == "function" then
+                _G.BRLicenseMaintenance()
+            end
+            if type(_G.AKMOD_ShowLicenseUI) == "function" then
+                _G.AKMOD_ShowLicenseUI()
+            end
+        end)
+
+        local authorized = false
+        pcall(function()
+            if type(_G.BRLicenseActive) == "function" then
+                authorized = _G.BRLicenseActive() == true
+            end
+        end)
+
+        if authorized then
+            return -- stop once key is valid
+        end
+
+        -- Fallback notify every ~15s if UI still not visible
+        if (not notified) and tries >= 8 then
+            notified = true
+            pcall(function()
+                local msg = "VIP KEY REQUIRED\nGunakan: MasterLicenseLogin(\"KEY\")\natau tunggu panel login muncul"
+                if type(Notify) == "function" then
+                    Notify(msg)
+                elseif _G.FufuModNotify then
+                    _G.FufuModNotify(msg)
+                else
+                    print("[LICENSE] " .. msg)
+                end
+            end)
+        end
+
+        -- keep trying for a while
+        if tries < 90 then
+            ticker.AddTimerOnce(2.0, forceTick)
+        end
+    end
+
+    ticker.AddTimerOnce(1.0, forceTick)
+    ticker.AddTimerOnce(3.0, forceTick)
+    ticker.AddTimerOnce(6.0, forceTick)
+    print("[V12] License UI force-show enabled (lobby + match)")
+end)
+
 -- ============================================================================
 
 -- Unified VIP gate: date not expired AND online key authorized
