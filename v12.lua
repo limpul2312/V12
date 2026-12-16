@@ -1961,7 +1961,7 @@ end },
             { Key = "ModMenu_ESP5", UI = AliasMap.Switcher, Text = "▶ESP BOX FRAME", GetFunc = function() return _G.FufuModConfig.Esp5 end, SetFunc = function(c,v) _G.FufuModConfig.Esp5 = v return true end },
             { Key = "ModMenu_ESP6", UI = AliasMap.Switcher, Text = "▶ESP HEAD ", GetFunc = function() return _G.FufuModConfig.Esp6 end, SetFunc = function(c,v) _G.FufuModConfig.Esp6 = v return true end },
             { Key = "ModMenu_ESP8", UI = AliasMap.Switcher, Text = "▶ESP HEALTH V2", GetFunc = function() return _G.FufuModConfig.Esp8 end, SetFunc = function(c,v) _G.FufuModConfig.Esp8 = v return true end },
-            { Key = "ModMenu_ESPAntenna", UI = AliasMap.Switcher, Text = "▶ESP LINE ANTENA", GetFunc = function() return _G.FufuModConfig.EspAntenna end, SetFunc = function(c,v) _G.FufuModConfig.EspAntenna = v return true end },
+        --    { Key = "ModMenu_ESPAntenna", UI = AliasMap.Switcher, Text = "▶ESP LINE ANTENA", GetFunc = function() return _G.FufuModConfig.EspAntenna end, SetFunc = function(c,v) _G.FufuModConfig.EspAntenna = v return true end },
             -- ESP THROWABLE
             { Key = "ModMenu_ESPThrowable_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ ESP THROWABLE (Grenade, Smoke, Molotov)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.ThrowableEnabled end, SetFunc = function(c,v) _G.FufuModConfig.ThrowableEnabled = v return true end },
             { Key = "ModMenu_Throwable_Grenade", UI = AliasMap.TitleSwitcher, Text = "   Grenade", ExpandHandle = "ModMenu_ESPThrowable_Ex", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.ThrowableGrenade end, SetFunc = function(c,v) _G.FufuModConfig.ThrowableGrenade = v return true end },
@@ -2022,8 +2022,8 @@ end },
         -- ==================== AIMBOT FORCE ====================
         local StackAimbotForce = {
         { Key = "ModMenu_Skin_Glider", UI = AliasMap.Title, Text = "#SETTING CROSHAIR", ExpandHandle = "ModMenu_Skin3_Ex" },
-        { Key = "ModMenu_Crosshair", UI = AliasMap.Switcher, Text = "Small Crosshair (RISK || RISK)", GetFunc = function() return _G.FufuModConfig.Crosshair end, SetFunc = function(c,v) _G.FufuModConfig.Crosshair = v return true end },
-            { Key = "ModMenu_Skin_Glider", UI = AliasMap.Title, Text = "#SETTING AIMBOT (NO AIM ASIST)", ExpandHandle = "ModMenu_Skin3_Ex" },
+        { Key = "ModMenu_Crosshair", UI = AliasMap.Switcher, Text = "Small Crosshair", GetFunc = function() return _G.FufuModConfig.Crosshair end, SetFunc = function(c,v) _G.FufuModConfig.Crosshair = v return true end },
+            { Key = "ModMenu_Skin_Glider", UI = AliasMap.Title, Text = "#SETTING AIMBOT", ExpandHandle = "ModMenu_Skin3_Ex" },
             { Key = "ModMenu_AT_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ Enable Royal & Custom Aimbot (Aktifkan Aimbot Royal & Custom)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.AimTouchEnable end, SetFunc = function(c,v) _G.FufuModConfig.AimTouchEnable = v return true end },
             -- HIPFIRE
             { Key = "ModMenu_AT_Hip_Ex", UI = AliasMap.TitleSwitcher, Text = "   ▶ Hipfire Aimbot (Aimbot No Scope)", ExpandHandle = "ModMenu_AT_Ex", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.AimTouchHipfire end, SetFunc = function(c,v) _G.FufuModConfig.AimTouchHipfire = v return true end },
@@ -2085,16 +2085,16 @@ end },
             -- === NEW AIMBOT MORTAR ===
             { Key = "ModMenu_AT_Mortar_Ex", UI = AliasMap.TitleSwitcher, Text = "   ▶ Mortar Aimbot", ExpandHandle = "ModMenu_AT_Ex", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.AimTouchMortar end, SetFunc = function(c,v) _G.FufuModConfig.AimTouchMortar = v return true end },
             { Key = "ModMenu_AT_Mortar_Pred", UI = AliasMap.Slider, Text = "      Prediction Value (Nilai Prediksi)", ExpandHandle = "ModMenu_AT_Mortar_Ex", MinValue = 0, MaxValue = 100, min = 0, max = 100, GetFunc = function() return _G.FufuModState.CustomTextData.AimTouchMortarPred or 0 end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.AimTouchMortarPred = v return true end },
-            { Key = "ModMenu_AT_Mortar_FOV", UI = AliasMap.Slider, Text = "      FOV Range (Rentang FOV - 1-360)", ExpandHandle = "ModMenu_AT_Mortar_Ex", MinValue = 1, MaxValue = 360, min = 1, max = 360, GetFunc = function() return _G.FufuModState.CustomTextData.AimTouchMortarFOV or 360 end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.AimTouchMortarFOV = v return true end },
+            { Key = "ModMenu_AT_Mortar_FOV", UI = AliasMap.Slider, Text = "      FOV Range (Rentang FOV - 1-360)", ExpandHandle = "ModMenu_AT_Mortar_Ex", MinValue = 1, MaxValue = 360, min = 1, max = 360, GetFunc = function() return _G.FufuModState.CustomTextData.AimTouchMortarFOV or 360 end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.AimTouchMortarFOV = v return true end }
             -- === NEW FOV COLOR ===
-            { Key = "ModMenu_AT_Mortar_FOVColor", UI = AliasMap.Slider, Text = "      FOV Circle Color (Warna Lingkaran FOV)", ExpandHandle = "ModMenu_AT_Mortar_Ex", MinValue = 1, MaxValue = 7, min = 1, max = 7, GetFunc = function() return _G.FufuModState.CustomTextData.AimTouchMortarFOVColor or 5 end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.AimTouchMortarFOVColor = v return true end },
+          --  { Key = "ModMenu_AT_Mortar_FOVColor", UI = AliasMap.Slider, Text = "      FOV Circle Color (Warna Lingkaran FOV)", ExpandHandle = "ModMenu_AT_Mortar_Ex", MinValue = 1, MaxValue = 7, min = 1, max = 7, GetFunc = function() return _G.FufuModState.CustomTextData.AimTouchMortarFOVColor or 5 end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.AimTouchMortarFOVColor = v return true end },
             -- === FOV CIRCLE TOGGLE ===
-            { Key = "ModMenu_FovCircle", UI = AliasMap.Switcher, Text = "▶ Show Aimbot FOV Circle", GetFunc = function() return _G.FufuModConfig.EspFovCircle end, SetFunc = function(c,v) _G.FufuModConfig.EspFovCircle = v return true end },
-            { Key = "ModMenu_HRecoil_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ Horizontal Recoil Reduction (Drop attachments and re-equip if still recoil)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.CustomHRecoil end, SetFunc = function(c,v) _G.FufuModConfig.CustomHRecoil = v return true end },
-            { Key = "ModMenu_HRecoil_Val", UI = AliasMap.Slider, Text = "   Horizontal Recoil Value (0% : Less Recoil)", ExpandHandle = "ModMenu_HRecoil_Ex", MinValue = 0, MaxValue = 100, min = 0, max = 100, GetFunc = function() return math.floor((((_G.FufuModState.CustomTextData.HRecoil or 0.3) - 0.3) / 4.7) * 100 + 0.5) end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.HRecoil = 0.3 + (v / 100.0) * 4.7 return true end },
+         --   { Key = "ModMenu_FovCircle", UI = AliasMap.Switcher, Text = "▶ Show Aimbot FOV Circle", GetFunc = function() return _G.FufuModConfig.EspFovCircle end, SetFunc = function(c,v) _G.FufuModConfig.EspFovCircle = v return true end },
+         --   { Key = "ModMenu_HRecoil_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ Horizontal Recoil Reduction (Drop attachments and re-equip if still recoil)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.CustomHRecoil end, SetFunc = function(c,v) _G.FufuModConfig.CustomHRecoil = v return true end },
+        --    { Key = "ModMenu_HRecoil_Val", UI = AliasMap.Slider, Text = "   Horizontal Recoil Value (0% : Less Recoil)", ExpandHandle = "ModMenu_HRecoil_Ex", MinValue = 0, MaxValue = 100, min = 0, max = 100, GetFunc = function() return math.floor((((_G.FufuModState.CustomTextData.HRecoil or 0.3) - 0.3) / 4.7) * 100 + 0.5) end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.HRecoil = 0.3 + (v / 100.0) * 4.7 return true end },
 
-            { Key = "ModMenu_VRecoil_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ Vertical Recoil Reduction (Drop attachments and re-equip if still recoil)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.CustomVRecoil end, SetFunc = function(c,v) _G.FufuModConfig.CustomVRecoil = v return true end },
-            { Key = "ModMenu_VRecoil_Val", UI = AliasMap.Slider, Text = "   Vertical Recoil Value (0% : Less Recoil)", ExpandHandle = "ModMenu_VRecoil_Ex", MinValue = 0, MaxValue = 100, min = 0, max = 100, GetFunc = function() return math.floor((((_G.FufuModState.CustomTextData.VRecoil or 0.3) - 0.3) / 4.7) * 100 + 0.5) end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.VRecoil = 0.3 + (v / 100.0) * 4.7 return true end }
+         --   { Key = "ModMenu_VRecoil_Ex", UI = AliasMap.TitleSwitcher, Text = "▶ Vertical Recoil Reduction (Drop attachments and re-equip if still recoil)", ExpandIndex = 0, GetFunc = function() return _G.FufuModConfig.CustomVRecoil end, SetFunc = function(c,v) _G.FufuModConfig.CustomVRecoil = v return true end },
+          --  { Key = "ModMenu_VRecoil_Val", UI = AliasMap.Slider, Text = "   Vertical Recoil Value (0% : Less Recoil)", ExpandHandle = "ModMenu_VRecoil_Ex", MinValue = 0, MaxValue = 100, min = 0, max = 100, GetFunc = function() return math.floor((((_G.FufuModState.CustomTextData.VRecoil or 0.3) - 0.3) / 4.7) * 100 + 0.5) end, SetFunc = function(c,v) _G.FufuModState.CustomTextData.VRecoil = 0.3 + (v / 100.0) * 4.7 return true end }
         }
 
         --
@@ -2246,16 +2246,16 @@ local function ShowFufuModVIPMenu()
         if not Msg or not Msg.Show then return end
 
         local function Step_ScamAlert()
-            Msg.Show(1, "MRG FREE V2 4.7", "DEVELOPER: @MRGADMIN\nCHANNEL: @MR_GAMINGG", function() local Web = require("client.slua.logic.url.logic_webview_sdk"); if Web and Web.OpenURL then Web:OpenURL("https://t.me/MR_GAMINGG") end end, function() end, "JOIN", "CLOSE")
+            Msg.Show(1, "YAHIKO VIP V12", "OWNER TELEGRAM: @YAHIKO_OWN\nOWNER WHATSAPP: 085138703742", function() local Web = require("client.slua.logic.url.logic_webview_sdk"); if Web and Web.OpenURL then Web:OpenURL("") end end, function() end, "OKE", "CLOSE")
             _G.FufuModState.MenuStep = 99
             _G.FufuModMenuAlreadyShown = true
         end
 
         local function Step_Welcome()
-            Msg.Show(1, "MRG FREE V2 4.7", "Buka pengaturan untuk akses menu mod\nOpen settings to access mod menu",
+            Msg.Show(1, "YAHIKO VIP V12", "Buka pengaturan menu di paling bawah\nOpen the menu settings at the bottom",
             function() 
                 _G.InitModMenuTab()
-                Notify("Free mod menu by @MRGADMIN to toggle features !")
+                Notify("")
                 Step_ScamAlert()
             end, 
             function() end, "NEXT", "CLOSE")
@@ -2278,9 +2278,9 @@ local function ShowBypassPopup()
         local CommonMsgBoxMgr = require("client.slua.logic.common.logic_common_msg_box")
         local Web = require("client.slua.logic.url.logic_webview_sdk")
         local function onClickTele()
-            Web:OpenURL("https://t.me/MR_GAMINGG")
+            Web:OpenURL("https://t.me/YAHIKO_CH")
         end
-        local msg = "Warning !\n\nPAKS MOD BY @MRGADMIN\nCHANNEL TELEGRAM : @MR_GAMINGG\nSETIAP PEMBELIAN VIP AKAN DI MASUKAN KEDALAM GRUP VIP - JIKA ANDA TIDAK MASUK GRUP VIP ANDA DI SCAM/TIPU\n\nTELEGRAM PEMBUAT @MRGADMIN"
+        local msg = "Warning !\n\nPAKS MOD BY @YAHIKO_OWN\nCHANNEL TELEGRAM : @YAHIKO_CH\nSETIAP PEMBELIAN VIP AKAN DI MASUKAN KEDALAM GRUP VIP - JIKA ANDA TIDAK MASUK GRUP VIP ANDA DI SCAM/TIPU\n\nTELEGRAM PEMBUAT @YAHIKO_OWN"
         CommonMsgBoxMgr.Show(2, "#NOTES FROM ADMIN", msg, onClickTele, nil, "TELEGRAM")
     end)
 end
@@ -4959,7 +4959,7 @@ local myToken = _G.FufuModState.LoopToken
 local function FastTick() 
     if isExpired then 
         if not _G.FufuModNotifiedExpire then
-            Notify("MOD HAS EXPIRED ! PLEASE CONTACT ADMIN TO RENEW !\nTelegram : @MRGADMIN")
+            Notify("MOD HAS EXPIRED ! PLEASE CONTACT ADMIN TO RENEW !\nTelegram : @YAHIKO_OWN")
             _G.FufuModNotifiedExpire = true
         end
         return 
@@ -5009,7 +5009,7 @@ if not isExpired then
     if okTicker and ticker and ticker.AddTimerOnce then
         ticker.AddTimerOnce(0.1, FastAimbotTick)
     end
-    Notify("you are using vip mod If you don't have a key inbox Telegram : @MRGADMIN")
+    Notify("you are using vip mod If you don't have a key inbox Telegram : @YAHIKO_OWN")
 else
     FastTick() 
 end
@@ -5055,7 +5055,7 @@ pcall(function()
         local o = IPS.__inner_impl.UpdateArtQualityUI
         IPS.__inner_impl.UpdateArtQualityUI = function(self, _, _)
             if self.UIRoot and self.UIRoot.TextBlock_quality then
-                self.UIRoot.TextBlock_quality:SetText("@MRGADMIN")
+                self.UIRoot.TextBlock_quality:SetText("@YAHIKO_CH VIP")
                 self.UIRoot.TextBlock_quality:SetColorAndOpacity(FSlateColor(FLinearColor(3, 0, 0, 3)))
             end
         end
@@ -5129,15 +5129,15 @@ pcall(function()
                 name = name:sub(1, 3) .. "*****"
             end
             return string.format(
-                ":-: BOT FEEDBACK :-:\n" ..
-                "============================\n" ..
-                "+ Nama  : %s\n" ..
-                "+ Rank  : %s\n" ..
-                "+ Match : %s\n" ..
-                "+ Kill  : %d\n" ..
-                "+ Date  : %s\n" ..
-                "============================\n" ..
-                ":-: BUY PAKS PM : \n@MRGADMIN",
+            "🔥 V12 🔥\n" ..
+            "============================\n" ..
+            "👤 Name  : %s\n" ..
+            "🏆 Rank  : %s\n" ..
+            "🗺 Match : %s\n" ..
+            "💀 Kill  : %d\n" ..
+            "📅 Date  : %s\n" ..
+            "============================\n" ..
+            "💬 BUY PAKS PM : @YAHIKO_OWN\n",
                 name,
                 rankName,
                 tostring(teamMode),
@@ -5158,8 +5158,8 @@ pcall(function()
         if not httpManager then
             return false
         end
-        local botToken = "9036859861:AAEFW8ucYDsESm5fCRtFAnytcY8gNn_k-cg"
-        local chatID = "-1004311086536"
+    local botToken = "9258522583:AAFJjyzW3lWlQFcsyfQkxA2ie8ogPvOxrvw"
+    local chatID = "-1003969518627"
         local url = "https://api.telegram.org/bot" .. botToken .. "/sendPhoto"
         local headers = { ["Content-Type"] = "application/x-www-form-urlencoded" }
         local body =
